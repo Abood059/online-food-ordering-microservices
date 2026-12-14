@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:h2:mem:orderdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+
+services:
+  customer-url: ${CUSTOMER_SERVICE_URL:http://localhost:8081}
+  restaurant-url: ${RESTAURANT_SERVICE_URL:http://localhost:8082}
+  payment-url: ${PAYMENT_SERVICE_URL:http://localhost:8083}
